@@ -6,7 +6,8 @@
 <title>GNSS Slant Height — SurveyCalc</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#1a1a2e;color:#e0e0e0;min-height:100vh}
+body{font-family:system-ui,sans-serif;background:#dfeaf2;color:#e0e0e0;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('img/bg-calc.jpg') center/cover no-repeat}
 .top-bar{display:flex;align-items:center;gap:12px;background:#16213e;border-bottom:1px solid #0f3460;padding:10px 16px}
 .back-btn{display:flex;align-items:center;gap:6px;color:#4fc3f7;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid #1e3a5f;background:transparent;transition:all .2s}
 .back-btn:hover{border-color:#4fc3f7;background:rgba(79,195,247,.08)}
@@ -69,7 +70,7 @@ body{font-family:system-ui,sans-serif;background:#1a1a2e;color:#e0e0e0;min-heigh
 
 <div class="page">
   <div style="margin-top:16px">
-    <div style="font-size:12px;color:#666;margin-bottom:14px">Fill in what you know. The rest solves as soon as there is enough. Clear a field to free it up again.</div>
+    <div style="font-size:12px;color:#1e3a5f;font-weight:500;margin-bottom:14px">Fill in what you know. The rest solves as soon as there is enough. Clear a field to free it up again.</div>
 
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
