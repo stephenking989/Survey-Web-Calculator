@@ -4,55 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Curve Calculator — SurveyCalc</title>
+<link rel="stylesheet" href="tokens.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#dfeaf2;color:#e0e0e0;min-height:100vh}
+body{font-family:system-ui,sans-serif;background:var(--ground);color:var(--text-1);min-height:100vh}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('img/bg-calc.jpg') center/cover no-repeat}
-.top-bar{display:flex;align-items:center;gap:12px;background:#16213e;border-bottom:1px solid #0f3460;padding:10px 16px}
-.back-btn{display:flex;align-items:center;gap:6px;color:#4fc3f7;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid #1e3a5f;background:transparent;transition:all .2s}
-.back-btn:hover{border-color:#4fc3f7;background:rgba(79,195,247,.08)}
-.top-bar-title{font-size:15px;font-weight:600;color:#e0e0e0}
+.top-bar{display:flex;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--line-card);padding:10px 16px}
+.back-btn{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:transparent;transition:all .2s}
+.back-btn:hover{border-color:var(--accent);background:rgba(79,195,247,.08)}
+.top-bar-title{font-size:15px;font-weight:600;color:var(--text-1)}
 .page{padding:16px;max-width:480px;margin:0 auto}
-.section-title{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4fc3f7;margin:0 0 10px}
-.card{background:#16213e;border:1px solid #0f3460;border-radius:12px;padding:14px 16px;margin-bottom:12px}
-.tog-btn{padding:6px 14px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #1e3a5f;background:#0f1b35;color:#888;transition:all .2s}
+.section-title{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line-card);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.tog-btn{padding:6px 14px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--line);background:var(--inset);color:var(--text-2);transition:all .2s}
 .tog-btn:first-child{border-radius:6px 0 0 6px}
 .tog-btn:last-child{border-radius:0 6px 6px 0}
-.tog-btn.active{background:#4fc3f7;border-color:#4fc3f7;color:#0a0a1a}
-.prec-sel{padding:6px 8px;background:#0f1b35;border:1px solid #1e3a5f;border-radius:6px;color:#e0e0e0;font-size:12px;outline:none}
-.set-lbl{font-size:11px;color:#666;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+.tog-btn.active{background:var(--accent);border-color:var(--accent);color:var(--well)}
+.prec-sel{padding:6px 8px;background:var(--inset);border:1px solid var(--line);border-radius:6px;color:var(--text-1);font-size:12px;outline:none}
+.set-lbl{font-size:12px;color:var(--text-3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
 .inp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .inp-field{display:flex;flex-direction:column;gap:3px}
-.inp-label{font-size:12px;color:#888;display:flex;align-items:center;justify-content:space-between}
-.inp-sym{font-size:11px;color:#4fc3f7;font-style:italic;font-weight:600}
-.inp-input{padding:9px 10px;background:#0f1b35;border:1px solid #1e3a5f;border-radius:8px;color:#e0e0e0;font-size:15px;outline:none;width:100%}
-.inp-input:focus{border-color:#4fc3f7}
-.inp-input.field-known{border-color:#4fc3f7}
-.inp-input.field-error{border-color:#ff5252}
-.inp-err{font-size:12px;color:#ff5252;min-height:16px;margin-top:2px}
-.btn-pri{flex:1;padding:10px;background:#4fc3f7;border:2px solid;border-color:#81d4fa #0a1a30 #0a1a30 #81d4fa;border-radius:8px;color:#0a0a1a;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.inp-label{font-size:12px;color:var(--text-2);display:flex;align-items:center;justify-content:space-between}
+.inp-sym{font-size:12px;color:var(--accent);font-style:italic;font-weight:600}
+.inp-input{padding:9px 10px;background:var(--inset);border:1px solid var(--line);border-radius:8px;color:var(--text-1);font-size:15px;outline:none;width:100%}
+.inp-input:focus{border-color:var(--accent)}
+.inp-input.field-known{border-color:var(--accent)}
+.inp-input.field-error{border-color:var(--danger)}
+.inp-err{font-size:12px;color:var(--danger);min-height:16px;margin-top:2px}
+.btn-pri{flex:1;padding:10px;background:var(--accent);border:2px solid;border-color:var(--accent-hi) #0a1a30 #0a1a30 var(--accent-hi);border-radius:8px;color:var(--well);font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
 .btn-pri:active{transform:translateY(1px)}
-.btn-sec{flex:1;padding:10px;background:#0f1b35;border:2px solid;border-color:#2a4a70 #0a1a30 #0a1a30 #2a4a70;border-radius:8px;color:#aaa;font-size:14px;font-weight:500;cursor:pointer;transition:all .15s}
+.btn-sec{flex:1;padding:10px;background:var(--inset);border:2px solid;border-color:#2a4a70 #0a1a30 #0a1a30 #2a4a70;border-radius:8px;color:var(--text-2);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s}
 .btn-sec:active{transform:translateY(1px)}
 .res-row{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all .15s;margin-bottom:4px}
-.res-row:hover{background:#0f2440;border-color:#1e3a5f}
-.res-row:hover .res-val{color:#4fc3f7}
-.res-label{font-size:13px;color:#888}
-.res-val{font-size:14px;font-weight:600;color:#e0e0e0;font-family:Courier New,monospace}
-.known-tag{font-size:10px;background:#0f3460;color:#4fc3f7;border-radius:4px;padding:2px 5px;margin-left:6px}
-.divider{border:none;border-top:1px solid #0f3460;margin:8px 0}
-.btn-copy-sm{padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid #1e3a5f;background:transparent;color:#888;transition:all .2s}
-.btn-copy-sm:hover{border-color:#4fc3f7;color:#4fc3f7}
-.btn-copy-sm.copied{border-color:#66bb6a;color:#66bb6a}
+.res-row:hover{background:#0f2440;border-color:var(--line)}
+.res-row:hover .res-val{color:var(--accent)}
+.res-label{font-size:13px;color:var(--text-2)}
+.res-val{font-size:14px;font-weight:600;color:var(--text-1);font-family:var(--mono)}
+.known-tag{font-size:12px;background:var(--line-card);color:var(--accent);border-radius:4px;padding:2px 5px;margin-left:6px}
+.divider{border:none;border-top:1px solid var(--line-card);margin:8px 0}
+.btn-copy-sm{padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text-2);transition:all .2s}
+.btn-copy-sm:hover{border-color:var(--accent);color:var(--accent)}
+.btn-copy-sm.copied{border-color:var(--ok);color:var(--ok)}
 .stk-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
 .stk-tbl{border-collapse:collapse;width:100%;min-width:580px}
-.stk-tbl th{padding:7px 8px;text-align:right;color:#4fc3f7;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid #1e3a5f;white-space:nowrap}
+.stk-tbl th{padding:7px 8px;text-align:right;color:var(--accent);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--line);white-space:nowrap}
 .stk-tbl th:first-child{text-align:left}
-.stk-tbl td{padding:6px 8px;text-align:right;color:#e0e0e0;font-family:Courier New,monospace;font-size:12px;border-bottom:1px solid #0a1428;white-space:nowrap}
-.stk-tbl td:first-child{text-align:left;color:#aaa;font-family:system-ui,sans-serif;font-size:12px}
+.stk-tbl td{padding:6px 8px;text-align:right;color:var(--text-1);font-family:var(--mono);font-weight:600;font-size:12px;border-bottom:1px solid #0a1428;white-space:nowrap}
+.stk-tbl td:first-child{text-align:left;color:var(--text-2);font-family:system-ui,sans-serif;font-size:12px}
 .stk-tbl tr:last-child td{border-bottom:none}
 .stk-ep td{background:rgba(79,195,247,.05)}
-.stk-ep td:first-child{color:#4fc3f7;font-weight:600}
+.stk-ep td:first-child{color:var(--accent);font-weight:600}
 </style>
 </head>
 <body>
@@ -62,7 +63,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </div>
 <div class="page">
   <div style="margin-top:16px">
-    <div style="font-size:12px;color:#1e3a5f;font-weight:500;margin-bottom:14px">Solve all curve parameters from any 2&#8202;&#8211;&#8202;3 known values</div>
+    <div style="font-size:12px;color:var(--ink);font-weight:500;margin-bottom:14px">Solve all curve parameters from any 2&#8202;&#8211;&#8202;3 known values</div>
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
@@ -77,7 +78,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </div>
     <div class="card" style="margin-bottom:12px">
       <div class="section-title">Curve Parameters</div>
-      <div style="font-size:12px;color:#666;margin-bottom:12px">Enter any 2 or 3 known values</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">Enter any 2 or 3 known values</div>
       <div class="inp-grid">
         <div class="inp-field"><div class="inp-label">Radius <span class="inp-sym">R</span></div><input class="inp-input" id="inp_R" type="text" inputmode="decimal" placeholder="0.000"></div>
         <div class="inp-field"><div class="inp-label">Delta Angle <span class="inp-sym">&Delta;</span></div><input class="inp-input" id="inp_D" type="text" inputmode="decimal" placeholder="0.0000" data-angle="1"></div>
@@ -92,7 +93,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </div>
     <div class="card" style="margin-bottom:12px">
       <div class="section-title">Stakeout Parameters</div>
-      <div style="font-size:12px;color:#666;margin-bottom:12px">Optional &mdash; fill both fields to generate a stakeout table</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">Optional &mdash; fill both fields to generate a stakeout table</div>
       <div class="inp-grid">
         <div class="inp-field"><div class="inp-label">PC Station</div><input class="inp-input" id="inp_pc" type="text" inputmode="decimal" placeholder="0.000"><div class="inp-err" id="err_pc"></div></div>
         <div class="inp-field"><div class="inp-label">Station Interval</div><input class="inp-input" id="inp_interval" type="text" inputmode="decimal" placeholder="25"><div class="inp-err" id="err_interval"></div></div>
@@ -115,7 +116,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="stakeout_section" style="display:none">
       <div class="card">
         <div class="section-title" style="margin-bottom:4px">Stakeout</div>
-        <div id="stk_summary" style="font-size:12px;color:#666;margin-bottom:12px"></div>
+        <div id="stk_summary" style="font-size:12px;color:var(--text-3);margin-bottom:12px"></div>
         <div class="stk-wrap">
           <table class="stk-tbl">
             <thead><tr><th>Station</th><th>Arc Len</th><th>Chord</th><th>Deflection</th><th>Acc Arc</th><th>Acc Chord</th><th>Acc Defl</th></tr></thead>

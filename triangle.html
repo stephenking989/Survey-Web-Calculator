@@ -4,46 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Triangle Solver — SurveyCalc</title>
+<link rel="stylesheet" href="tokens.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#dfeaf2;color:#e0e0e0;min-height:100vh}
+body{font-family:system-ui,sans-serif;background:var(--ground);color:var(--text-1);min-height:100vh}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('img/bg-calc.jpg') center/cover no-repeat}
-.top-bar{display:flex;align-items:center;gap:12px;background:#16213e;border-bottom:1px solid #0f3460;padding:10px 16px}
-.back-btn{display:flex;align-items:center;gap:6px;color:#4fc3f7;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid #1e3a5f;background:transparent;transition:all .2s}
-.back-btn:hover{border-color:#4fc3f7;background:rgba(79,195,247,.08)}
-.top-bar-title{font-size:15px;font-weight:600;color:#e0e0e0}
+.top-bar{display:flex;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--line-card);padding:10px 16px}
+.back-btn{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:transparent;transition:all .2s}
+.back-btn:hover{border-color:var(--accent);background:rgba(79,195,247,.08)}
+.top-bar-title{font-size:15px;font-weight:600;color:var(--text-1)}
 .page{padding:16px;max-width:480px;margin:0 auto}
-.section-title{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4fc3f7;margin:0 0 10px}
-.card{background:#16213e;border:1px solid #0f3460;border-radius:12px;padding:14px 16px;margin-bottom:12px}
-.tog-btn{padding:6px 14px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #1e3a5f;background:#0f1b35;color:#888;transition:all .2s}
+.section-title{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line-card);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.tog-btn{padding:6px 14px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--line);background:var(--inset);color:var(--text-2);transition:all .2s}
 .tog-btn:first-child{border-radius:6px 0 0 6px}
 .tog-btn:last-child{border-radius:0 6px 6px 0}
-.tog-btn.active{background:#4fc3f7;border-color:#4fc3f7;color:#0a0a1a}
-.prec-sel{padding:6px 8px;background:#0f1b35;border:1px solid #1e3a5f;border-radius:6px;color:#e0e0e0;font-size:12px;outline:none}
+.tog-btn.active{background:var(--accent);border-color:var(--accent);color:var(--well)}
+.prec-sel{padding:6px 8px;background:var(--inset);border:1px solid var(--line);border-radius:6px;color:var(--text-1);font-size:12px;outline:none}
 .tri-field{display:flex;flex-direction:column;gap:3px}
-.tri-label{font-size:12px;color:#888}
-.tri-input{padding:9px 10px;background:#0f1b35;border:1px solid #1e3a5f;border-radius:8px;color:#e0e0e0;font-size:15px;outline:none;width:100%}
-.tri-input:focus{border-color:#4fc3f7}
-.tri-input.field-known{border-color:#4fc3f7}
-.tri-input.field-error{border-color:#ff5252}
-.tri-err{font-size:11px;color:#ff5252;min-height:14px}
-.tri-btn-pri{flex:1;padding:10px;background:#4fc3f7;border:2px solid;border-color:#81d4fa #0a1a30 #0a1a30 #81d4fa;border-radius:8px;color:#0a0a1a;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.tri-label{font-size:12px;color:var(--text-2)}
+.tri-input{padding:9px 10px;background:var(--inset);border:1px solid var(--line);border-radius:8px;color:var(--text-1);font-size:15px;outline:none;width:100%}
+.tri-input:focus{border-color:var(--accent)}
+.tri-input.field-known{border-color:var(--accent)}
+.tri-input.field-error{border-color:var(--danger)}
+.tri-err{font-size:12px;color:var(--danger);min-height:14px}
+.tri-btn-pri{flex:1;padding:10px;background:var(--accent);border:2px solid;border-color:var(--accent-hi) #0a1a30 #0a1a30 var(--accent-hi);border-radius:8px;color:var(--well);font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
 .tri-btn-pri:active{transform:translateY(1px)}
-.tri-btn-sec{flex:1;padding:10px;background:#0f1b35;border:2px solid;border-color:#2a4a70 #0a1a30 #0a1a30 #2a4a70;border-radius:8px;color:#aaa;font-size:14px;font-weight:500;cursor:pointer;transition:all .15s}
+.tri-btn-sec{flex:1;padding:10px;background:var(--inset);border:2px solid;border-color:#2a4a70 #0a1a30 #0a1a30 #2a4a70;border-radius:8px;color:var(--text-2);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s}
 .tri-btn-sec:active{transform:translateY(1px)}
 .res-row{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all .15s;margin-bottom:4px}
-.res-row:hover{background:#0f2440;border-color:#1e3a5f}
-.res-row:hover .res-row-val{color:#4fc3f7}
-.res-row-label{font-size:13px;color:#888}
-.res-row-val{font-size:14px;font-weight:600;color:#e0e0e0;font-family:'Courier New',monospace}
-.known-tag{font-size:10px;background:#0f3460;color:#4fc3f7;border-radius:4px;padding:2px 5px;margin-left:6px}
-.calc-tag{font-size:10px;background:#1a3020;color:#66bb6a;border-radius:4px;padding:2px 5px;margin-left:6px}
-.btn-copy-sm{padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid #1e3a5f;background:transparent;color:#888;transition:all .2s}
-.btn-copy-sm:hover{border-color:#4fc3f7;color:#4fc3f7}
-.btn-copy-sm.copied{border-color:#66bb6a;color:#66bb6a}
-.dms-btn{padding:8px 10px;font-size:13px;border:1px solid #1e3a5f;border-radius:6px;background:#0f1b35;color:#888;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
-.dms-btn:hover{border-color:#4fc3f7;color:#4fc3f7}
-.dms-btn-done{border-color:#66bb6a !important;color:#66bb6a !important}
+.res-row:hover{background:#0f2440;border-color:var(--line)}
+.res-row:hover .res-row-val{color:var(--accent)}
+.res-row-label{font-size:13px;color:var(--text-2)}
+.res-row-val{font-size:14px;font-weight:600;color:var(--text-1);font-family:var(--mono)}
+.known-tag{font-size:12px;background:var(--line-card);color:var(--accent);border-radius:4px;padding:2px 5px;margin-left:6px}
+.calc-tag{font-size:12px;background:#1a3020;color:var(--ok);border-radius:4px;padding:2px 5px;margin-left:6px}
+.btn-copy-sm{padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text-2);transition:all .2s}
+.btn-copy-sm:hover{border-color:var(--accent);color:var(--accent)}
+.btn-copy-sm.copied{border-color:var(--ok);color:var(--ok)}
+.dms-btn{padding:8px 10px;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--inset);color:var(--text-2);cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.dms-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dms-btn-done{border-color:var(--ok) !important;color:var(--ok) !important}
 </style>
 </head>
 <body>
@@ -55,27 +56,27 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <div class="page">
   <div style="margin-top:16px">
-    <div style="font-size:12px;color:#1e3a5f;font-weight:500;margin-bottom:14px">Enter any 3 known values to solve the triangle</div>
+    <div style="font-size:12px;color:var(--ink);font-weight:500;margin-bottom:14px">Enter any 3 known values to solve the triangle</div>
 
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
           <div>
-            <div style="font-size:11px;color:#666;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">Units</div>
+            <div style="font-size:12px;color:var(--text-3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">Units</div>
             <div style="display:flex"><button class="tog-btn active" id="tog_metric">Metric</button><button class="tog-btn" id="tog_imperial">Imperial</button></div>
           </div>
           <div>
-            <div style="font-size:11px;color:#666;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">Angle Input</div>
+            <div style="font-size:12px;color:var(--text-3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">Angle Input</div>
             <div style="display:flex"><button class="tog-btn active" id="tog_dms">DMS</button><button class="tog-btn" id="tog_dd">DD</button></div>
           </div>
         </div>
         <div style="display:flex;gap:14px;align-items:flex-start">
           <div>
-            <div style="font-size:11px;color:#666;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">Side precision</div>
+            <div style="font-size:12px;color:var(--text-3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">Side precision</div>
             <select id="prec_side" class="prec-sel"><option value="0">0 dp</option><option value="1">1 dp</option><option value="2">2 dp</option><option value="3" selected>3 dp</option><option value="4">4 dp</option><option value="5">5 dp</option><option value="6">6 dp</option><option value="7">7 dp</option><option value="8">8 dp</option></select>
           </div>
           <div>
-            <div style="font-size:11px;color:#666;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">Angle precision</div>
+            <div style="font-size:12px;color:var(--text-3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">Angle precision</div>
             <select id="prec_ang" class="prec-sel"><option value="0" selected>0 dp</option><option value="1">1 dp</option><option value="2">2 dp</option><option value="3">3 dp</option><option value="4">4 dp</option><option value="5">5 dp</option><option value="6">6 dp</option><option value="7">7 dp</option><option value="8">8 dp</option></select>
           </div>
         </div>
@@ -105,7 +106,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="tri_results" style="display:none" class="card">
       <div class="section-title" style="margin-bottom:10px">Results</div>
       <div id="res_rows"></div>
-      <div id="res_method" style="font-size:11px;color:#555;margin-top:10px"></div>
+      <div id="res_method" style="font-size:12px;color:var(--text-3);margin-top:10px"></div>
       <div style="display:flex;gap:10px;margin-top:12px">
         <button class="tri-btn-sec" id="copy_all_btn">Copy All</button>
       </div>
@@ -291,12 +292,12 @@ function drawDiagram(r){
   var bA=bs(pAx,pAy,pBx,pBy,pCx,pCy,26),bB=bs(pBx,pBy,pAx,pAy,pCx,pCy,26),bC=bs(pCx,pCy,pAx,pAy,pBx,pBy,26);
   svg.innerHTML=
     '<polygon points="'+pAx+','+pAy+' '+pBx+','+pBy+' '+pCx+','+pCy+'" fill="rgba(30,74,122,.2)" stroke="#2a6aaa" stroke-width="2" stroke-linejoin="round"/>'+
-    '<text x="'+lA.x+'" y="'+lA.y+'" fill="#e0e0e0" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle">A</text>'+
-    '<text x="'+lB.x+'" y="'+lB.y+'" fill="#e0e0e0" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle">B</text>'+
-    '<text x="'+lC.x+'" y="'+lC.y+'" fill="#e0e0e0" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle">C</text>'+
-    '<text x="'+mA.x+'" y="'+mA.y+'" fill="#4fc3f7" font-size="13" font-style="italic" text-anchor="middle" dominant-baseline="middle">a</text>'+
-    '<text x="'+mB.x+'" y="'+mB.y+'" fill="#4fc3f7" font-size="13" font-style="italic" text-anchor="middle" dominant-baseline="middle">b</text>'+
-    '<text x="'+mC.x+'" y="'+mC.y+'" fill="#4fc3f7" font-size="13" font-style="italic" text-anchor="middle" dominant-baseline="middle">c</text>'+
+    '<text x="'+lA.x+'" y="'+lA.y+'" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle" style="fill:var(--text-1)">A</text>'+
+    '<text x="'+lB.x+'" y="'+lB.y+'" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle" style="fill:var(--text-1)">B</text>'+
+    '<text x="'+lC.x+'" y="'+lC.y+'" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle" style="fill:var(--text-1)">C</text>'+
+    '<text x="'+mA.x+'" y="'+mA.y+'" fill="var(--accent)" font-size="13" font-style="italic" text-anchor="middle" dominant-baseline="middle">a</text>'+
+    '<text x="'+mB.x+'" y="'+mB.y+'" fill="var(--accent)" font-size="13" font-style="italic" text-anchor="middle" dominant-baseline="middle">b</text>'+
+    '<text x="'+mC.x+'" y="'+mC.y+'" fill="var(--accent)" font-size="13" font-style="italic" text-anchor="middle" dominant-baseline="middle">c</text>'+
     '<text x="'+bA.x+'" y="'+bA.y+'" fill="#7abcd4" font-size="12" font-style="italic" text-anchor="middle" dominant-baseline="middle">\u03b1</text>'+
     '<text x="'+bB.x+'" y="'+bB.y+'" fill="#7abcd4" font-size="12" font-style="italic" text-anchor="middle" dominant-baseline="middle">\u03b2</text>'+
     '<text x="'+bC.x+'" y="'+bC.y+'" fill="#7abcd4" font-size="12" font-style="italic" text-anchor="middle" dominant-baseline="middle">\u03b3</text>';

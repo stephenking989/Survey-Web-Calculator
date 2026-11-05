@@ -4,68 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Angle Converter — SurveyCalc</title>
+<link rel="stylesheet" href="tokens.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#dfeaf2;color:#e0e0e0;min-height:100vh}
+body{font-family:system-ui,sans-serif;background:var(--ground);color:var(--text-1);min-height:100vh}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('img/bg-calc.jpg') center/cover no-repeat}
-.top-bar{display:flex;align-items:center;gap:12px;background:#16213e;border-bottom:1px solid #0f3460;padding:10px 16px}
-.back-btn{display:flex;align-items:center;gap:6px;color:#4fc3f7;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid #1e3a5f;background:transparent;transition:all .2s}
-.back-btn:hover{border-color:#4fc3f7;background:rgba(79,195,247,.08)}
-.top-bar-title{font-size:15px;font-weight:600;color:#e0e0e0}
+.top-bar{display:flex;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--line-card);padding:10px 16px}
+.back-btn{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:transparent;transition:all .2s}
+.back-btn:hover{border-color:var(--accent);background:rgba(79,195,247,.08)}
+.top-bar-title{font-size:15px;font-weight:600;color:var(--text-1)}
 .page{padding:16px;max-width:480px;margin:0 auto}
-.section-title{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4fc3f7;margin:0 0 10px}
-.card{background:#16213e;border:1px solid #0f3460;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.section-title{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line-card);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 
 /* ── Circular format selector buttons ── */
 .fmt-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px}
-.fmt-btn{width:56px;height:56px;border-radius:50%;border:2px solid #1e3a5f;background:#0f1b35;color:#888;font-size:10px;font-weight:700;cursor:pointer;transition:all .2s;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;letter-spacing:.03em}
-.fmt-btn.active{background:#4fc3f7;border-color:#81d4fa;color:#0a0a1a;box-shadow:0 0 14px rgba(79,195,247,.35)}
-.fmt-btn:hover:not(.active){border-color:#4fc3f7;color:#4fc3f7}
+.fmt-btn{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);background:var(--inset);color:var(--text-2);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;letter-spacing:.03em}
+.fmt-btn.active{background:var(--accent);border-color:var(--accent-hi);color:var(--well);box-shadow:0 0 14px rgba(79,195,247,.35)}
+.fmt-btn:hover:not(.active){border-color:var(--accent);color:var(--accent)}
 
 /* ── Input field ── */
-.ang-input{width:100%;padding:12px 14px;background:#0f1b35;border:1.5px solid #1e3a5f;border-radius:8px;color:#e0e0e0;font-size:20px;font-family:'Courier New',monospace;outline:none;transition:border-color .2s}
-.ang-input:focus{border-color:#4fc3f7}
-.ang-input.inp-error{border-color:#ff5252}
-.ang-err{font-size:11px;color:#ff5252;min-height:16px;margin-top:5px}
-.ang-warn{font-size:11px;color:#aaa;min-height:16px;margin-top:4px}
+.ang-input{width:100%;padding:12px 14px;background:var(--inset);border:1.5px solid var(--line);border-radius:8px;color:var(--text-1);font-size:20px;font-family:var(--mono);outline:none;transition:border-color .2s}
+.ang-input:focus{border-color:var(--accent)}
+.ang-input.inp-error{border-color:var(--danger)}
+.ang-err{font-size:12px;color:var(--danger);min-height:16px;margin-top:5px}
+.ang-warn{font-size:12px;color:var(--text-2);min-height:16px;margin-top:4px}
 
 /* ── Result rows ── */
 .res-row{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:7px;border:1px solid transparent;margin-bottom:4px;transition:all .15s}
-.res-row:hover{background:#0f2440;border-color:#1e3a5f}
-.res-row:hover .res-row-val{color:#4fc3f7}
+.res-row:hover{background:#0f2440;border-color:var(--line)}
+.res-row:hover .res-row-val{color:var(--accent)}
 .res-row-left{flex:0 0 114px;display:flex;align-items:center;gap:6px}
-.res-row-label{font-size:12px;color:#888;white-space:nowrap}
-.res-row-val{flex:1;font-size:14px;font-weight:600;color:#e0e0e0;font-family:'Courier New',monospace;word-break:break-all}
-.input-badge{font-size:9px;background:#0f3460;color:#4fc3f7;border-radius:4px;padding:2px 5px;white-space:nowrap;flex-shrink:0}
-.btn-copy-sm{padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid #1e3a5f;background:transparent;color:#888;transition:all .2s;white-space:nowrap;flex-shrink:0}
-.btn-copy-sm:hover{border-color:#4fc3f7;color:#4fc3f7}
-.btn-copy-sm.copied{border-color:#66bb6a;color:#66bb6a}
+.res-row-label{font-size:12px;color:var(--text-2);white-space:nowrap}
+.res-row-val{flex:1;font-size:14px;font-weight:600;color:var(--text-1);font-family:var(--mono);word-break:break-all}
+.input-badge{font-size:12px;background:var(--line-card);color:var(--accent);border-radius:4px;padding:2px 5px;white-space:nowrap;flex-shrink:0}
+.btn-copy-sm{padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text-2);transition:all .2s;white-space:nowrap;flex-shrink:0}
+.btn-copy-sm:hover{border-color:var(--accent);color:var(--accent)}
+.btn-copy-sm.copied{border-color:var(--ok);color:var(--ok)}
 
 /* ── Buttons ── */
-.btn-sec{padding:6px 12px;background:#0f1b35;border:1px solid #1e3a5f;border-radius:6px;color:#aaa;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s}
-.btn-sec:hover{border-color:#4fc3f7;color:#4fc3f7}
-.dms-btn{padding:10px 12px;font-size:14px;border:1px solid #1e3a5f;border-radius:6px;background:#0f1b35;color:#888;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
-.dms-btn:hover{border-color:#4fc3f7;color:#4fc3f7}
-.dms-btn-done{border-color:#66bb6a !important;color:#66bb6a !important}
+.btn-sec{padding:6px 12px;background:var(--inset);border:1px solid var(--line);border-radius:6px;color:var(--text-2);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-sec:hover{border-color:var(--accent);color:var(--accent)}
+.dms-btn{padding:10px 12px;font-size:14px;border:1px solid var(--line);border-radius:6px;background:var(--inset);color:var(--text-2);cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.dms-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dms-btn-done{border-color:var(--ok) !important;color:var(--ok) !important}
 
 /* ── Accordion (formula reference) ── */
-.acc-block{background:#16213e;border:1px solid #0f3460;border-radius:12px;margin-bottom:10px;overflow:hidden}
+.acc-block{background:var(--card);border:1px solid var(--line-card);border-radius:12px;margin-bottom:10px;overflow:hidden}
 .acc-header{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer;user-select:none;transition:background .2s}
 .acc-header:hover{background:rgba(79,195,247,.05)}
 .acc-header-left{display:flex;align-items:center;gap:10px}
-.acc-title{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4fc3f7}
-.acc-chevron{font-size:13px;color:#4fc3f7;transition:transform .25s}
+.acc-title{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.acc-chevron{font-size:13px;color:var(--accent);transition:transform .25s}
 .acc-block.open .acc-chevron{transform:rotate(180deg)}
-.acc-body{display:none;padding:0 16px 14px;border-top:1px solid #0f3460}
+.acc-body{display:none;padding:0 16px 14px;border-top:1px solid var(--line-card)}
 .acc-block.open .acc-body{display:block}
 
 /* ── Formula items inside accordion ── */
-.subgroup-heading{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3a7090;margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid #0f3460}
+.subgroup-heading{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3a7090;margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line-card)}
 .formula-item{padding:9px 0;border-bottom:1px solid rgba(15,52,96,.6)}
 .formula-item:last-child{border-bottom:none}
-.formula-name{font-size:12px;font-weight:600;color:#aaa;margin-bottom:3px}
-.formula-expr{font-size:13px;color:#e0e0e0;font-family:'Courier New',monospace;margin-bottom:3px}
-.formula-desc{font-size:11px;color:#666;line-height:1.5}
+.formula-name{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:3px}
+.formula-expr{font-size:13px;color:var(--text-1);font-family:var(--mono);margin-bottom:3px}
+.formula-desc{font-size:12px;color:var(--text-3);line-height:1.5}
 </style>
 </head>
 <body>
@@ -91,7 +92,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <button class="fmt-btn"        id="fmt_bearing" onclick="setFmt('bearing')">BRG</button>
       </div>
 
-      <div id="fmt_hint" style="font-size:11px;color:#3a7090;margin-bottom:8px;min-height:14px;text-align:center"></div>
+      <div id="fmt_hint" style="font-size:12px;color:#3a7090;margin-bottom:8px;min-height:14px;text-align:center"></div>
 
       <div style="display:flex;gap:6px;align-items:center">
         <input id="ang_input" class="ang-input" type="text" inputmode="decimal"
@@ -646,10 +647,10 @@ document.getElementById('dms_btn_ang').addEventListener('click', function(){
 
 // Focus / blur border
 document.getElementById('ang_input').addEventListener('focus', function(){
-  if(!this.classList.contains('inp-error')) this.style.borderColor = '#4fc3f7';
+  if(!this.classList.contains('inp-error')) this.style.borderColor = 'var(--accent)';
 });
 document.getElementById('ang_input').addEventListener('blur', function(){
-  if(!this.classList.contains('inp-error')) this.style.borderColor = '#1e3a5f';
+  if(!this.classList.contains('inp-error')) this.style.borderColor = 'var(--line)';
 });
 
 // ── Init ─────────────────────────────────────────────────────────────────────

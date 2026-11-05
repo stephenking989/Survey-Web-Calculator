@@ -1,0 +1,11 @@
+:root{
+  --ground:#dfeaf2; --card:#16213e; --inset:#0f1b35;
+  --well:#0a0a1a; --line:#1e3a5f; --line-card:#0f3460;
+  --text-1:#e8eef4; --text-2:#b8c7d6;
+  --text-3:#8fa7bd; --text-4:#7d96ad;
+  --accent:#4fc3f7; --accent-hi:#81d4fa;
+  --ok:#66bb6a; --warn:#ff8a65; --danger:#ff6e6e;
+  --ink:#0f2440; --chart-blue:#0f4c81; --ink-2:#2c4a66;
+  --mono:ui-monospace,'Cascadia Mono','SF Mono',Consolas,monospace;
+  --radius-card:12px; --radius-ctl:8px;
+}
