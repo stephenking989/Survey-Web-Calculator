@@ -61,7 +61,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .acc-block.open .acc-body{display:block}
 
 /* ── Formula items inside accordion ── */
-.subgroup-heading{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3a7090;margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line-card)}
+.subgroup-heading{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line-card)}
 .formula-item{padding:9px 0;border-bottom:1px solid rgba(15,52,96,.6)}
 .formula-item:last-child{border-bottom:none}
 .formula-name{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:3px}
@@ -92,7 +92,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <button class="fmt-btn"        id="fmt_bearing" onclick="setFmt('bearing')">BRG</button>
       </div>
 
-      <div id="fmt_hint" style="font-size:12px;color:#3a7090;margin-bottom:8px;min-height:14px;text-align:center"></div>
+      <div id="fmt_hint" style="font-size:12px;color:var(--text-3);margin-bottom:8px;min-height:14px;text-align:center"></div>
 
       <div style="display:flex;gap:6px;align-items:center">
         <input id="ang_input" class="ang-input" type="text" inputmode="decimal"
